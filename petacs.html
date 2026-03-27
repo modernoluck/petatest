@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PETACS Display</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: black;
+            color: white;
+            text-align: center;
+            animation: flash 1s infinite;
+        }
+        @keyframes flash {
+            0% { background-color: black; color: white; }
+            50% { background-color: white; color: black; }
+            100% { background-color: black; color: white; }
+        }
+    </style>
+</head>
+<body>
+    <div id="display"></div>
+    <script>
+        const display = document.getElementById('display');
+        const petacsText = 'PETACS '; // 100 times
+        const skull = '💀'; // skull character
+        let repeatCycle = 200;
+
+        function showPetacs() {
+            for (let i = 0; i < 100; i++) {
+                display.innerHTML += petacsText;
+            }
+            setTimeout(showSkull, 3000); // Wait for 3 seconds before showing the skull
+        }
+
+        function showSkull() {
+            display.innerHTML += skull;
+            setTimeout(() => {
+                display.innerHTML += '\n';
+                setTimeout(() => {
+                    display.innerHTML += skull;
+                }, 500);
+            }, 500);
+            setTimeout(() => {
+                display.innerHTML = '';
+                showPetacs();
+            }, 2000);
+        }
+
+        showPetacs();
+    </script>
+</body>
+</html>
